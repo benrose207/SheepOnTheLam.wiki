@@ -100,11 +100,59 @@ Ultimately, this had the desired effect -- the sheep sped up upon "colliding" wi
 ### Game Level Management
 One addition challenge in designing this game was how to manage the differences in objects and elements for the various levels. In order to implement this, create plain JavaScript object that held all of the variables for each level such as the number and speed of sheep and goats, the number of hay bales, and even any different text to display in the messages prior to each level.
 
-[ insert code snippet here ] 
+```js
+const levels = {
+    ...
+    3: {
+        numSheep: 8,
+        sheepSpeed: 0.5,
+        numGoats: 0,
+        goatSpeed: 0.25,
+        timeRemaining: "2:00",
+        numHayBales: 8,
+        menuTitle: "Great Job!",
+        menuText: "You're becoming an expert! But can you navigate the hay bales to get sheep back in time again?"
+    },
+    ...
+}
+```
 
 By keeping track of the game's level in my file that managed the overall state and animation of the game, I was able to easily grab the relevant level data using the object's keys, and pass the value associated with that key (the variables specific to that level) down into the necessary game components. 
 
-[ insert code snippet here ]
+```js
+import Game from "./game";
+import levels from "./levels";
+
+class GameView {
+    ...
+    start() {
+        this.game = new Game(this.ctx, levels[this.round]);
+        ...
+    }    
+    ...
+}
+```
+
+```js
+class Game {
+    constructor(ctx, levelData) {
+        this.currentLevel = levelData;
+        this.numSheep = this.currentLevel.numSheep;
+        ...
+    }
+    ...
+    addSheep() {
+        let sheepImg = new Image();
+        sheepImg.src = "assets/images/sheep_walking.png";
+
+        for (let i = 0; i < this.numSheep; i++) {
+            let newSheep = new Sheep(this.ctx, sheepImg, this.currentLevel.sheepSpeed);
+            this.ensureNewObjectPosition(newSheep);
+            this.sheep.push(newSheep);
+        }
+    }
+}
+```
 
 This strategy had two primary benefits:
 * I could very quickly and easily make adjustments to the variables for any given level, which helped to calibrate the game difficulty, and greatly aided in testing.
