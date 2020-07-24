@@ -37,9 +37,19 @@ In order to achieve this effect, I started by implementing realistic collision i
 Ultimately, this had the desired effect -- the sheep sped up upon "colliding" with the sheepdog, but then begin to slow back down to their baseline speed as soon as they are no longer colliding. 
 
 ### Game Level Management
-- Level management -- Create simple POJO to hold variable data for each level, including html text. Made it very easy to a) adjust each level and b) add new levels, since none of the game infrastructure or logic really had to change. 
+One addition challenge in designing this game was how to manage the differences in objects and elements for the various levels. In order to implement this, create plain JavaScript object that held all of the variables for each level such as the number and speed of sheep and goats, the number of hay bales, and even any different text to display in the messages prior to each level.
 
-- collision checking for sprites using "hitboxes". Rect. for hay bale collision due to shape -- Used canvas rectangles and circles to create "hitboxes" around objects for collision detection. These aren't visible to the user. 
+[ insert code snippet here ] 
+
+By keeping track of the game's level in my file that managed the overall state and animation of the game, I was able to easily grab the relevant level data using the object's keys, and pass the value associated with that key (the variables specific to that level) down into the necessary game components. 
+
+[ insert code snippet here ]
+
+This strategy had two primary benefits:
+* I could very quickly and easily make adjustments to the variables for any given level, which helped to calibrate the game difficulty, and greatly aided in testing.
+* It became almost trivial to add additional levels to game, because the actual game components and functions all referenced the key names in the level object received the game management file. 
+
+[ insert screenshot(s) from game here ]
 
 ## Feature Backlog
 * Different sheepdog options for selection prior to game start
