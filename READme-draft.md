@@ -76,9 +76,24 @@ One challenge of creating this game was to at least approximate some realistic i
 
 [ insert GIF of sheep movement from level 1 here ]
 
-In order to achieve this effect, I started by implementing realistic collision interactions between the sheep and the sheepdog. When the two objects in the game "collide" the sheep responds by moving away from the sheepdog at a faster pace, as the dog is moving faster than the sheep. However the key to solving this problem was adding an additional "friction" variable to the sheep objects. With this established, I updated my `move()` function for sheep objects so that any time the sheep's velocity was over a certain threshold, the friction variable would be applied until their velocity was at or below the threshold. 
+In order to achieve this effect, I started by implementing realistic collision interactions between the sheep and the sheepdog. When the two objects in the game "collide" the sheep responds by moving away from the sheepdog at a faster pace, as the dog is moving faster than the sheep. However the key to solving this problem was adding an additional "friction" variable to the sheep objects. With this established, I updated my `move()` function for sheep objects so that any time the sheep's velocity was over a certain threshold, the friction variable would be applied until their velocity was at or below the threshold. I also combined this with an adjustment to the rate at which the sheep image was animated, so further visualize the change in speed.
 
-[ insert code snippet here ]
+```js
+move() {
+    ...
+    if (Math.abs(this.vel[0]) > this.speed || Math.abs(this.vel[1]) > this.speed) {
+        this.frameRate = 8;
+        if (this.vel[0] > 0) this.vel[0] -= this.friction;
+        if (this.vel[0] < 0) this.vel[0] += this.friction;
+
+        if (this.vel[1] > 0) this.vel[1] -= this.friction;
+        if (this.vel[1] < 0) this.vel[1] += this.friction;
+    }
+
+    this.pos[0] += this.vel[0];
+    this.pos[1] += this.vel[1];
+}
+```
 
 Ultimately, this had the desired effect -- the sheep sped up upon "colliding" with the sheepdog, but then begin to slow back down to their baseline speed as soon as they are no longer colliding. 
 
