@@ -74,7 +74,7 @@ class Sheep extends MovingObject {
 ### Simulating Sheep Response to Sheepdog
 One challenge of creating this game was to at least approximate some realistic interactions between the animals in the game. In the case of the the sheep's interaction with the sheepdog, I wanted to have the sheep respond to the sheepdog's proximity by "running away" from it, but then slowing back down a more standard speed once they were no longer close. 
 
-[ insert GIF of sheep movement from level 1 here ]
+[ insert GIF here ]
 
 In order to achieve this effect, I started by implementing realistic collision interactions between the sheep and the sheepdog. When the two objects in the game "collide" the sheep responds by moving away from the sheepdog at a faster pace, as the dog is moving faster than the sheep. However the key to solving this problem was adding an additional "friction" variable to the sheep objects. With this established, I updated my `move()` function for sheep objects so that any time the sheep's velocity was over a certain threshold, the friction variable would be applied until their velocity was at or below the threshold. I also combined this with an adjustment to the rate at which the sheep image was animated, so further visualize the change in speed.
 
@@ -158,7 +158,7 @@ This strategy had two primary benefits:
 * I could very quickly and easily make adjustments to the variables for any given level, which helped to calibrate the game difficulty, and greatly aided in testing.
 * It became almost trivial to add additional levels to game, because the actual game components and functions all referenced the key names in the level object received the game management file. 
 
-[ insert screenshot(s) from game here ]
+![Level 3 Screenshot](/assets/demo_files/level-3-screenshot.png)
 
 ## Feature Backlog
 * Different sheepdog options for selection prior to game start
