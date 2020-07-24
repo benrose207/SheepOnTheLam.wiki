@@ -23,7 +23,53 @@ Once you have herded all the sheep back into the pasture, you will be presented 
 ### ES6 Classes and Inheritance
 I used ES6 classes and and import/export syntax throughout this project to cleanly separate game and object logic. In particular, I took advantage of the ES6 class implementation of JavaScript's prototypal inheritance in setting up my Sheep and Goat classes. Since these two game objects share many similar variables and functions, I created a parent class (`MovingObject`) and then set up Sheep and Goat classes that extended this class, and held any functions or variables that were not shared. This allowed for DRYer code, and easier maintenance of both classes. 
 
-[ insert code snippet here ] 
+```js
+import { randomVec } from "./util";
+
+class MovingObject {
+    constructor(ctx, img, radius, speed) {
+        this.ctx = ctx;
+        this.radius = radius;
+        this.speed = speed;
+        this.img = img;
+
+        this.pos = this.generateRandomPosition();
+        this.vel = randomVec(this.speed);
+        this.friction = 0.02;
+        ...
+    }
+
+    drawFrame(frameX, frameY, canvasX, canvasY) {
+        ...
+    }
+
+    collideWithObstacle(direction) {
+        ...
+    }
+}
+```
+
+```js
+import MovingObject from "./moving_object";
+
+const sheepConstants = {
+    RADIUS: 32,
+}
+
+class Sheep extends MovingObject {
+    constructor(ctx, img, speed) {
+        super(ctx, img, sheepConstants.RADIUS, speed);
+
+        this.scale = 0.3;
+        this.frameWidth = 160;
+        this.frameHeight = 124;
+        this.scaledWidth = this.scale * this.frameWidth;
+        this.scaledHeight = this.scale * this.frameHeight;
+        this.numCols = 3;
+    }
+    ...
+}
+```
 
 ### Simulating Sheep Response to Sheepdog
 One challenge of creating this game was to at least approximate some realistic interactions between the animals in the game. In the case of the the sheep's interaction with the sheepdog, I wanted to have the sheep respond to the sheepdog's proximity by "running away" from it, but then slowing back down a more standard speed once they were no longer close. 
